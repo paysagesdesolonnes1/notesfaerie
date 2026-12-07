@@ -492,8 +492,9 @@ function toucheCase(ta) {
       if (!rech || document.querySelector('.nf-filtres')) return;
       var bar = document.createElement('div');
       bar.className = 'nf-filtres';
-      [['', 'Tous'], ['st-en-cours', 'En cours'], ['st-en-attente', 'En attente'],
-       ['st-oui', 'Oui'], ['st-non', 'Non'], ['st-abandonne', 'Abandonné']].forEach(function(f) {
+            [['', 'Tous'], ['st-en-cours', 'En cours'], ['st-en-attente', 'En attente'],
+       ['st-oui', 'Oui'], ['st-non', 'Non'], ['st-abandonne', 'Abandonné'],
+       ['nf-sans-etat', 'Sans état']].forEach(function(f) {
         var b = document.createElement('button');
         b.type = 'button';
         b.textContent = f[1];
@@ -677,7 +678,7 @@ function toucheCase(ta) {
           if (STAT[t]) cls = STAT[t];
         });
         Object.keys(STAT).forEach(function(k) { li.classList.remove(STAT[k]); });
-        if (cls) li.classList.add(cls);
+          li.classList.toggle('nf-sans-etat', !cls);
       });
     }
 
